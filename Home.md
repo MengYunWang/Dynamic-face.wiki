@@ -62,45 +62,46 @@ Subtract the ERP and ensemble mean; detrend and z-score the data
 
 Check the data, make sure it is stationary. KPSS test or ADF test
 
-Parametric analysis:
+### Parametric analysis:
 
 ### (2) Model order
 
-Use the ‘armorf ’ function in BSMART toolbox to estimate the best order.
+Use the ‘_armorf _’ function in BSMART toolbox to estimate the best order.
 
 Use BIC (recommended, ‘LWR’ or ‘OLS’ mode) and AIC to determine the suitable order.
 
-Models with a small order have fewer parameters to estimate, which means that the estimation of those parameters (e.g., via the Matlab function armorf.m) will be more robust to noise. On the other hand, models with a small order are insensitive to longer time lags and thus may fail to detect true interactions that have a long temporal lag.
+_Models with a small order have fewer parameters to estimate, which means that the estimation of those parameters (e.g., via the Matlab function armorf.m) will be more robust to noise. On the other hand, models with a small order are insensitive to longer time lags and thus may fail to detect true interactions that have a long temporal lag._
 
-Models with a larger order are sensitive to longer time lags and will allow you to extract low-frequency interactions but have more parameters to estimate and thus require more data. Thus, with larger model orders, more trials and longer time segments are helpful.
+_Models with a larger order are sensitive to longer time lags and will allow you to extract low-frequency interactions but have more parameters to estimate and thus require more data. Thus, with larger model orders, more trials and longer time segments are helpful._
 
-Attentions: how to choose the model order?
+**Attentions: how to choose the model order?**
 
-You should treat the “ optimal ” order as a statistically guided recommendation rather than an absolute rule. When you select a model order, you should apply that order to all conditions, time segments, electrode pairs, and subjects.
+**_You should treat the “ optimal ” order as a statistically guided recommendation rather than an absolute rule. When you select a model order, you should apply that order to all conditions, time segments, electrode pairs, and subjects._**
 
 ### (3) Main procedure
 
-Confirm the order is the best by executing these three tests: whiteness consistency and stability tests.
+Confirm the order is the best by executing these three tests: whiteness, consistency and stability tests.
 
-Time domain:
+**Time domain:**
 
 Use the ‘armorf’ function to estimate the errors and compute the GC using ‘ln’ function.
 
 Time segments ranging from as little as 50 ms to 100ms to 300-400ms up to 1s or 2 s (P. 377, Mike 2014).
 
-Frequency domain:
+**Frequency domain:**
 
-Nonparametric method:
 
-(2) compute Spectral matrix
+### Nonparametric method:
+
+### (2) compute Spectral matrix
 
 Using mutitaper analysis, frequency domain
 
 Wavelet transform, time-frequency domain
 
-(3) Spectral matrix factorization------KEY
+### (3) Spectral matrix factorization------KEY
 
 Using Wilson’s algorithm
 
-(4) Compute the GC values
+### (4) Compute the GC values
 
